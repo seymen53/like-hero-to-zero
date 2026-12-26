@@ -7,15 +7,52 @@
 </head>
 <body>
 
+    <header>
+    <div class="container">
     <h1 th:text="${projektname}">Like Hero To Zero</h1>
 
-    <p>
-         Platzhalter
-    </p>
+    </div>
+    </header>
 
-    <p>
-        Platzhalter 
-    </p>
+    <nav>
+        <div class=""container">
+        <a th:href="@{/}">Startseite</a>
+        <a th:href="#laender">Länderdaten</a>
+        </div>
+
+    </nav>
+
+    <main class="container">
+        
+        <section class="card" id="laender">
+            <h2>Herzlich Willkommen</h2>
+            <p>
+                Auf dieser Webseite werden Sie über CO2-Emmissionene informiert.
+            </p> 
+            <p>
+                Platzhalter
+            </p>   
+        </section>
+
+        <section class="card" id="laender">
+            <h2>CO2-Emissionen nach land</h2>
+
+            <p>
+                Wähle dein Land
+            </p>
+
+            <label for="Land">Land auswählen:</label>
+
+            <select name="Land" disabled>
+                <option> xy </option>
+            </select>
+        </section>
+            
+    </main>
+
+    <footer>
+        <p>Like hero to Zero</p>
+    </footer>
 
 </body>
 </html>
