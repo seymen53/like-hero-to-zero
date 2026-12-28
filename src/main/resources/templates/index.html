@@ -19,34 +19,85 @@
         <div class="container">
         <a th:href="@{/}">Startseite</a>
         <a href="#laender">Länderdaten</a>
+        <a th:href="@{/admin}">Wissenschaftlerbereich</a>
         </div>
 
     </nav>
 
     <main class="container">
         
-        <section class="card" id="laender">
+        <section class="card">
             <h2>Herzlich Willkommen</h2>
             <p>
-                Auf dieser Webseite werden Sie über CO2-Emmissionene informiert.
+                Auf dieser Webseite werden Sie über CO2-Emmissionene informiert und können nach CO2 Daten recherchieren.
             </p> 
             <p>
-                Platzhalter
+                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Soluta, quos.
             </p>   
         </section>
 
         <section class="card" id="laender">
-            <h2>CO2-Emissionen nach land</h2>
+            
+            <h2>CO₂-Emissionen nach land</h2>
+
+            <form method="get" th:action="@{/}">
 
             <p>
-                Wähle dein Land
+                Hier kannst du ein Land auswählen
             </p>
 
             <label for="Land">Land auswählen:</label>
 
-            <select name="Land" disabled>
-                <option> xy </option>
+            <select id="Land" name="land" required>
+                
+                <option value=" ">auswählen</option>
+
+                <option
+                    th:each="einLand : ${laender}"
+                    th:value="${einLand}"
+                    th:text="${einLand}"
+                    th:selected="${einLand == auswahl}">
+                </option>
+
             </select>
+
+            <button type="submit">
+                CO₂-Wert anzeigen
+            </button>
+
+            </section>
+            
+        </form>
+
+            <div class="card" th:if="${emission != null}">
+
+                <h3 th:text="${emission.land}"></h3>
+
+                <p>
+                Jahr:
+                <strong th:text="${emission.jahr}">
+                </strong>
+                </p>
+
+                <p>
+                CO₂-Ausstoß:
+                <strong th:text="${emission.co2Kt}">
+                </strong>
+                kt
+                </p>
+
+            </div>
+
+                <p class="fehler"
+                th:if="${fehlermeldung != null}"
+                th:text="${fehlermeldung}">
+                </p>
+
+                <p class="hinweis">
+                Hierbei handelt es sich um Musterdaten.
+                </p>
+
+
         </section>
             
     </main>
