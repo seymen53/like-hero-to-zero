@@ -15,4 +15,6 @@ public interface EmissionRepository
     List<String> findAllLaender();
 
     Optional<Emission> findFirstByLandOrderByJahrDesc(String land);
+
+    Optional<Emission> findByLandAndJahr(String land, Integer jahr);
 }
