@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="de"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Wissenschaftler Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Like Hero To Zero</h1>
+        <p>Anmeldung für Wissenschaftler</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="card">
+
+        <h2>Login</h2>
+
+        <p>
+            Bitte melde dich an
+        </p>
+
+        <p class="fehler" th:if="${param.error}">
+            Benutzername oder Passwort ist falsch.
+        </p>
+
+        <p class="erfolg" th:if="${param.logout}">
+            Du wurdest erfolgreich abgemeldet.
+        </p>
+
+        <form th:action="@{/login}" method="post">
+
+            <p>
+                <label for="username">
+                    Benutzername:
+                </label>
+                <input id="username"
+                       type="text"
+                       name="username"
+                       required>
+            </p>
+
+            <p>
+                <label for="password">
+                    Passwort:
+                </label>
+                <input id="password"
+                       type="password"
+                       name="password"
+                       required>
+            </p>
+
+            <button type="submit">
+                Anmelden
+            </button>
+
+        </form>
+
+        <p>
+            <a th:href="@{/}">
+                Zurück zur Startseite
+            </a>
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

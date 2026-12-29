@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="de"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>CO2-Datenverwaltung</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Like Hero To Zero</h1>
+        <p>Wissenschaftlerbereich</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="card">
+
+        <h2>CO2-Datenverwaltung</h2>
+
+        <p>
+            Du bist erfolgreich angemeldet.
+        </p>
+
+        <p>
+            Lorem ipsum dolor sit amet.
+        </p>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Abmelden</button>
+        </form>
+
+        <p>
+            <a th:href="@{/}">Zur Startseite</a>
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>
